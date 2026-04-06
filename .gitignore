@@ -1,0 +1,8 @@
+*.py
+__pycache__/
+network_report.html
+network_report.txt
+network_report_utf8.txt
+detect_networks.py
+detect_networks_ascii.py
+add_entities.py
