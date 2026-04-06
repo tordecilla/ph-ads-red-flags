@@ -122,8 +122,10 @@
     .meta { gap: .7rem; }
     .meta-item { padding: .5rem .9rem; }
     .meta-item .value { font-size: 1.05rem; }
-    .bar-row { grid-template-columns: 1fr 90px; gap: .5rem; }
-    .bar-label { display: none; }
+    .bar-row { grid-template-columns: 1fr 90px; grid-template-rows: auto auto; gap: .2rem .5rem; }
+    .bar-label { display: block; grid-column: 1 / -1; text-align: left; font-size: .76rem; }
+    .bar-track { grid-column: 1; }
+    .bar-value { grid-column: 2; }
     .page-row { grid-template-columns: 1fr auto; gap: .4rem; }
     .page-disc, .page-ads { display: none; }
     .net-stats { display: none; }
