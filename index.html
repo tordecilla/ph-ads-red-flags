@@ -152,12 +152,55 @@
 <header>
   <div class="inner">
   <h1>Red Flags Report</h1>
-  <p>Philippine Facebook Ads Library — all anomalous signals in the data</p>
+  <p>Philippine Facebook Ads Library · Last 90 days · Dataset: April 4, 2026</p>
 
-  <div style="margin-top:1.4rem;margin-bottom:1.6rem;max-width:860px;background:rgba(79,142,247,.07);border:1px solid rgba(79,142,247,.2);border-radius:10px;padding:1.2rem 1.5rem;line-height:1.75;font-size:.88rem;color:var(--text);">
+  <div style="margin-top:1.4rem;margin-bottom:1rem;max-width:860px;background:rgba(79,142,247,.07);border:1px solid rgba(79,142,247,.2);border-radius:10px;padding:1.2rem 1.5rem;line-height:1.75;font-size:.88rem;color:var(--text);">
     <div style="font-size:.7rem;text-transform:uppercase;letter-spacing:1px;color:var(--accent);font-weight:700;margin-bottom:.6rem;">About This Report</div>
-    <p>This report surfaces red flags in the <strong style="color:#fff">Philippine Facebook Ads Library</strong> — a public dataset of Facebook pages and their declared ad spending in the Philippines. Unlike a pure network-detection approach, this report flags <em>all</em> anomalous signals in the data: outlier spenders, coordinated page networks, high ad volume, political advertising, gambling promotions, foreign-persona accounts, and pages running ads with no disclaimer at all. Flags do not automatically mean wrongdoing — but they identify entries that warrant closer scrutiny.</p>
+    <p>This report surfaces red flags in the Facebook Ads Library for the Philippines for the last 90 days from the dataset downloaded on April 4, 2026. This report flags anomalous signals in the data: outlier spenders, coordinated page networks, high ad volume, political advertising, gambling promotions, foreign-persona accounts, and pages running ads with no disclaimer at all. Flags do not automatically mean wrongdoing — but they identify entries that warrant closer scrutiny. An experiment by <strong style="color:#fff">Jaemark Tordecilla</strong> using Claude Code.</p>
   </div>
+
+  
+<div style="margin-top:1rem;max-width:860px;">
+  <div style="font-size:.7rem;text-transform:uppercase;letter-spacing:1px;color:var(--accent);font-weight:700;margin-bottom:.8rem;">How Each Signal Works</div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:.6rem;">
+    <div style="background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:8px;padding:.8rem 1rem;">
+      <div style="font-weight:600;color:#fff;margin-bottom:.3rem;font-size:.83rem;">Outlier Spenders</div>
+      <div style="font-size:.78rem;color:var(--muted);line-height:1.6;">The top 25 pages ranked by total PHP spend. Highlights who is spending the most, regardless of other flags.</div>
+    </div>
+    <div style="background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:8px;padding:.8rem 1rem;">
+      <div style="font-weight:600;color:#fff;margin-bottom:.3rem;font-size:.83rem;">Shared Disclaimers</div>
+      <div style="font-size:.78rem;color:var(--muted);line-height:1.6;">Pages that share an identical non-boilerplate disclaimer. A single funder paying for multiple distinct pages is a coordination signal.</div>
+    </div>
+    <div style="background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:8px;padding:.8rem 1rem;">
+      <div style="font-weight:600;color:#fff;margin-bottom:.3rem;font-size:.83rem;">Duplicate Page IDs</div>
+      <div style="font-size:.78rem;color:var(--muted);line-height:1.6;">The same Facebook Page ID appearing more than once in the dataset, possibly under different names or spend categories.</div>
+    </div>
+    <div style="background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:8px;padding:.8rem 1rem;">
+      <div style="font-weight:600;color:#fff;margin-bottom:.3rem;font-size:.83rem;">Name Clusters</div>
+      <div style="font-size:.78rem;color:var(--muted);line-height:1.6;">Pages sharing a common brand prefix or keyword, matched by a curated list of patterns (e.g. "Pilipinas Today", "Kabayan News", "Davao").</div>
+    </div>
+    <div style="background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:8px;padding:.8rem 1rem;">
+      <div style="font-weight:600;color:#fff;margin-bottom:.3rem;font-size:.83rem;">High Ad Volume</div>
+      <div style="font-size:.78rem;color:var(--muted);line-height:1.6;">Pages with 100 or more ads in the library. The 90th percentile across the full dataset is 13 ads, so 100+ is a significant outlier.</div>
+    </div>
+    <div style="background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:8px;padding:.8rem 1rem;">
+      <div style="font-weight:600;color:#fff;margin-bottom:.3rem;font-size:.83rem;">Politicians</div>
+      <div style="font-size:.78rem;color:var(--muted);line-height:1.6;">Pages matched against a curated list of known candidates, officials, and party pages, plus title keywords (Senator, Mayor, Congressman, etc.).</div>
+    </div>
+    <div style="background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:8px;padding:.8rem 1rem;">
+      <div style="font-weight:600;color:#fff;margin-bottom:.3rem;font-size:.83rem;">Gambling / Gaming</div>
+      <div style="font-size:.78rem;color:var(--muted);line-height:1.6;">Pages whose names match known gambling keywords or brands: jili, JLMMM, casino, slot, baccarat, sabong, bet, jackpot, and others.</div>
+    </div>
+    <div style="background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:8px;padding:.8rem 1rem;">
+      <div style="font-weight:600;color:#fff;margin-bottom:.3rem;font-size:.83rem;">Foreign Personas</div>
+      <div style="font-size:.78rem;color:var(--muted);line-height:1.6;">Pages with no disclaimer whose names match a list of non-Filipino-sounding names — a common pattern for inauthentic ad accounts.</div>
+    </div>
+    <div style="background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:8px;padding:.8rem 1rem;">
+      <div style="font-weight:600;color:#fff;margin-bottom:.3rem;font-size:.83rem;">No Disclaimer</div>
+      <div style="font-size:.78rem;color:var(--muted);line-height:1.6;">Any page running ads without identifying who paid for them. Meta's Ads Library marks these as "These ads ran without a disclaimer."</div>
+    </div>
+  </div>
+</div>
 
   <div class="meta">
     <div class="meta-item"><div class="label">Total Entries</div><div class="value">2,534</div></div>
